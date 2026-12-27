@@ -299,12 +299,18 @@ if (tg) {
 }
 
 async function loadPlayer() {
-    if (!tg || !tg.initData) {
-        document.getElementById("username").textContent =
-            "Telegram orqali kiring";
-        return;
-    }
+    
+if (!tg) {
+    document.getElementById("username").textContent =
+        "Telegram WebApp topilmadi";
+    return;
+}
 
+if (!tg.initData) {
+    document.getElementById("username").textContent =
+        "Telegram initData kelmadi";
+    return;
+}
     try {
         const response = await fetch(
             API_URL + "/api/profile",
