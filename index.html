@@ -325,10 +325,13 @@ if (!tg.initData) {
             }
         );
 
-        if (!response.ok) {
-            throw new Error("Profilni olishda xatolik");
-        }
-
+        
+if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(
+        "Server xatosi: " + response.status + " " + errorText
+    );
+}
         const player = await response.json();
 
         document.getElementById("username").textContent =
@@ -346,11 +349,11 @@ if (!tg.initData) {
         console.log("CAR RUSH profil yuklandi!");
 
     } catch (error) {
-        console.error(error);
+    console.error("CAR RUSH:", error);
 
-        document.getElementById("username").textContent =
-            "Profil yuklanmadi";
-    }
+    document.getElementById("username").textContent =
+        error.message;
+}
 }
 
 function openPage(id) {
