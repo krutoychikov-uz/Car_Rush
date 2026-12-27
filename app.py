@@ -12,10 +12,19 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-CORS(app, origins=[
-    "https://krutochikov-uz.github.io"
-])
 
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://krutochikov-uz.github.io"
+            ]
+        }
+    },
+    allow_headers=["Content-Type"],
+    methods=["POST", "OPTIONS"]
+)
 TOKEN = os.environ.get("BOT_TOKEN")
 DB = "car_rush.db"
 
