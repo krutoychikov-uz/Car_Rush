@@ -298,45 +298,30 @@ if (tg) {
 const user = tg?.initDataUnsafe?.user;
 
 if (user) {
-  const name = user.first_name || "Racer";
+    const name = user.first_name || "Racer";
 
-  document.getElementById("username").innerHTML =
-    "<b></b>";
+    document.getElementById("username").innerHTML = "";
 
-  document.querySelector("#username b").textContent = name;
+    const bold = document.createElement("b");
+    bold.textContent = name;
+    document.getElementById("username").appendChild(bold);
 
-  document.getElementById("profileName").textContent =
-    "O‘yinchi: " + name;
+    document.getElementById("profileName").textContent =
+        "O‘yinchi: " + name;
 
-  if (user.photo_url) {
-    document.getElementById("avatar").innerHTML =
-      '<img src="' + user.photo_url +
-      '" style="width:48px;height:48px;border-radius:50%;object-fit:cover">';
-  }
-}
+    if (user.photo_url) {
+        const avatar = document.getElementById("avatar");
+        avatar.innerHTML = "";
 
-function openPage(id) {
-  document.getElementById("home").style.display = "none";
+        const img = document.createElement("img");
+        img.src = user.photo_url;
+        img.style.width = "48px";
+        img.style.height = "48px";
+        img.style.borderRadius = "50%";
+        img.style.objectFit = "cover";
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-
-  if (tg) tg.BackButton.show();
-
-  if (tg) tg.BackButton.onClick(goHome);
-}
-
-function goHome() {
-  document.getElementById("home").style.display = "block";
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  if (tg) tg.BackButton.hide();
+        avatar.appendChild(img);
+    }
 }
 </script>
 
