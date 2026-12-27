@@ -288,41 +288,93 @@ body {
 </div>
 
 <script>
+
 const tg = window.Telegram?.WebApp;
 
+const API_URL = "https://car-rush-api.onrender.com";
+
 if (tg) {
-  tg.ready();
-  tg.expand();
+    tg.ready();
+    tg.expand();
 }
 
-const user = tg?.initDataUnsafe?.user;
+async function loadPlayer() {
+    if (!tg || !tg.initData) {
+        document.getElementById("username").textContent =
+            "Telegram orqali kiring";
+        return;
+    }
 
-if (user) {
-    const name = user.first_name || "Racer";
+    try {
+        const response = await fetch(
+            API_URL + "/api/profile",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    initData: tg.initData
+                })
+            }
+        );
 
-    document.getElementById("username").innerHTML = "";
+        if (!response.ok) {
+            throw new Error("Profilni olishda xatolik");
+        }
 
-    const bold = document.createElement("b");
-    bold.textContent = name;
-    document.getElementById("username").appendChild(bold);
+        const player = await response.json();
 
-    document.getElementById("profileName").textContent =
-        "O‘yinchi: " + name;
+        document.getElementById("username").textContent =
+            player.name;
 
-    if (user.photo_url) {
-        const avatar = document.getElementById("avatar");
-        avatar.innerHTML = "";
+        document.getElementById("profileName").textContent =
+            "O'yinchi: " + player.name;
 
-        const img = document.createElement("img");
-        img.src = user.photo_url;
-        img.style.width = "48px";
-        img.style.height = "48px";
-        img.style.borderRadius = "50%";
-        img.style.objectFit = "cover";
+        document.getElementById("coins").textContent =
+            player.coins;
 
-        avatar.appendChild(img);
+        document.getElementById("keys").textContent =
+            player.keys;
+
+        console.log("CAR RUSH profil yuklandi!");
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("username").textContent =
+            "Profil yuklanmadi";
     }
 }
+
+function openPage(id) {
+    document.getElementById("home").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    if (tg) tg.BackButton.show();
+}
+
+function goHome() {
+    document.getElementById("home").style.display = "block";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    if (tg) tg.BackButton.hide();
+}
+
+if (tg) {
+    tg.BackButton.onClick(goHome);
+}
+
+loadPlayer();
+
 </script>
 
 </body>
