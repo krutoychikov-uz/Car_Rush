@@ -1,37 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAR RUSH</title>
-  <style>
-    body {
-      margin: 0;
-      background: #10131c;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      color: #ff3b3b;
-      margin-top: 80px;
-      font-size: 42px;
-    }
-    p { color: #bbb; }
-    button {
-      background: #ff3b3b;
-      color: white;
-      border: 0;
-      padding: 15px 30px;
-      border-radius: 10px;
-      font-size: 18px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAR RUSH</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1019;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ff4545;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.online {
+  color: #4be49b;
+  font-size: 12px;
+}
+
+.profile {
+  background: #182435;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ff4545;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info small {
+  color: #9eacc0;
+}
+
+.balance {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.balance-card {
+  flex: 1;
+  background: #182435;
+  padding: 15px 8px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.balance-card small {
+  color: #9eacc0;
+}
+
+.car {
+  margin-top: 20px;
+  background: linear-gradient(140deg, #253e59, #101b2b);
+  border-radius: 17px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.car-image {
+  font-size: 90px;
+  padding: 20px;
+}
+
+.car h2 {
+  margin: 5px;
+}
+
+.car p {
+  color: #aab8ca;
+}
+
+.start {
+  width: 100%;
+  background: #ff4545;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.section-title {
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.menu button {
+  background: #182435;
+  border: 1px solid #29394d;
+  color: white;
+  border-radius: 13px;
+  padding: 20px 8px;
+  font-size: 16px;
+  min-height: 90px;
+}
+
+.menu button span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.page {
+  display: none;
+  margin-top: 25px;
+  background: #182435;
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 180px;
+}
+
+.page.active {
+  display: block;
+}
+
+.back {
+  background: #34455b;
+  border: none;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+
+.footer {
+  color: #718198;
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+}
+</style>
 </head>
+
 <body>
-  <h1>CAR RUSH</h1>
-  <p>Avtomobil poygasi boshlanmoqda!</p>
-  <button>O‘YINNI BOSHLASH</button>
+
+<header class="header">
+  <div class="logo">🏎️ CAR RUSH</div>
+  <div class="online">● ONLINE</div>
+</header>
+
+<div class="profile">
+  <div class="avatar" id="avatar">👤</div>
+  <div class="profile-info">
+    <small>O‘YINCHI PROFILI</small>
+    <div id="username"><b>Racer</b></div>
+    <small>CAR RUSH haydovchisi</small>
+  </div>
+  <div>🏆</div>
+</div>
+
+<div class="balance">
+  <div class="balance-card">
+    <small>🪙 COIN</small>
+    <h3 id="coins">0</h3>
+  </div>
+
+  <div class="balance-card">
+    <small>🎁 KEYS</small>
+    <h3 id="keys">0</h3>
+  </div>
+</div>
+
+<div id="home">
+
+  <div class="car">
+    <div class="car-image">🏎️</div>
+    <h2>CAR RUSH</h2>
+    <p>O‘z poygangni boshlash vaqti!</p>
+    <button class="start" onclick="openPage('race')">
+      🏁 O‘YINNI BOSHLASH
+    </button>
+  </div>
+
+  <h3 class="section-title">ASOSIY MENYU</h3>
+
+  <div class="menu">
+    <button onclick="openPage('garage')">
+      <span>🚗</span> Garaj
+    </button>
+
+    <button onclick="openPage('cases')">
+      <span>🎁</span> Keys ochish
+    </button>
+
+    <button onclick="openPage('tasks')">
+      <span>📋</span> Vazifalar
+    </button>
+
+    <button onclick="openPage('race')">
+      <span>🏁</span> Poyga
+    </button>
+
+    <button onclick="openPage('rating')">
+      <span>🏆</span> Reyting
+    </button>
+
+    <button onclick="openPage('profile')">
+      <span>👤</span> Profil
+    </button>
+  </div>
+
+</div>
+
+<div id="garage" class="page">
+  <h2>🚗 Mening garajim</h2>
+  <p>Bu yerda yig‘gan mashinalaringiz ko‘rinadi.</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div id="cases" class="page">
+  <h2>🎁 Keys ochish</h2>
+  <p>Key yordamida tasodifiy mashina yutib oling.</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div id="tasks" class="page">
+  <h2>📋 Kundalik vazifalar</h2>
+  <p>Vazifalarni bajaring va key yig‘ing.</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div id="race" class="page">
+  <h2>🏁 Poyga maydoni</h2>
+  <p>Haqiqiy o‘yinchilar bilan 1 vs 1 poyga.</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div id="rating" class="page">
+  <h2>🏆 Reyting</h2>
+  <p>Eng kuchli haydovchilar reytingi.</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div id="profile" class="page">
+  <h2>👤 Mening profilim</h2>
+  <p id="profileName">O‘yinchi: Racer</p>
+  <p>CAR RUSH haydovchisi</p>
+  <button class="back" onclick="goHome()">Orqaga</button>
+</div>
+
+<div class="footer">
+  CAR RUSH © 2026
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+const user = tg?.initDataUnsafe?.user;
+
+if (user) {
+  const name = user.first_name || "Racer";
+
+  document.getElementById("username").innerHTML =
+    "<b></b>";
+
+  document.querySelector("#username b").textContent = name;
+
+  document.getElementById("profileName").textContent =
+    "O‘yinchi: " + name;
+
+  if (user.photo_url) {
+    document.getElementById("avatar").innerHTML =
+      '<img src="' + user.photo_url +
+      '" style="width:48px;height:48px;border-radius:50%;object-fit:cover">';
+  }
+}
+
+function openPage(id) {
+  document.getElementById("home").style.display = "none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  if (tg) tg.BackButton.show();
+
+  if (tg) tg.BackButton.onClick(goHome);
+}
+
+function goHome() {
+  document.getElementById("home").style.display = "block";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  if (tg) tg.BackButton.hide();
+}
+</script>
+
 </body>
 </html>
 
